@@ -42,6 +42,9 @@
 9. **风险清单**：[`docs/RISKS.md`](./docs/RISKS.md) —— R1–R10 风险 + 开源参考池。
 10. **技术总监回填模板**：[`docs/TECH_DIRECTOR_REPORT_TEMPLATE.md`](./docs/TECH_DIRECTOR_REPORT_TEMPLATE.md) —— 提审进度、技术推进、融合判断、对接方案、排期分工。
 11. **一键话术**：[`docs/HANDOFF_PROMPT.md`](./docs/HANDOFF_PROMPT.md) —— 可直接复制给技术 AI / 技术总监。
+12. **任务台账**：[`TASKS.md`](./TASKS.md) —— 任务001–004 的编号、状态与交付物索引。
+13. **任务交付物（技术侧）**：[`docs/tasks/`](./docs/tasks/) —— 任务002 算力成本调研、任务003 最小自有管线。
+14. **自有知识库 + 体检工具**：[`docs/knowledge/`](./docs/knowledge/)（铁律/字幕/音效/编排 4 份工艺文档）+ [`docs/scripts/`](./docs/scripts/)（4 个纯 Node 物料体检脚本）。
 
 ## 协作约定
 
@@ -59,6 +62,7 @@
 ```
 数字人小程序-框架设计/
 ├── README.md
+├── TASKS.md                                # 任务编号总表（任务001–004）
 ├── 数字人小程序-整链路框架设计稿-v2.html   # 主设计稿（1–12 节）
 ├── 技术架构图.html                          # 技术架构图（独立版）
 ├── contracts/
@@ -71,5 +75,8 @@
     ├── ROADMAP.md            # 长期迭代与可扩展设计
     ├── EXISTING_ASSETS.md
     ├── DECISIONS.md
-    └── RISKS.md
+    ├── RISKS.md
+    ├── tasks/                # 任务002/003/004 交付物
+    ├── knowledge/            # 自有知识库（铁律/字幕/音效/编排）
+    └── scripts/              # 纯 Node 物料体检工具
 ```
