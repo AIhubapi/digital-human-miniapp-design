@@ -86,6 +86,11 @@
   </div>
 
   <!-- ============ 0. 本版改动 ============ -->
+  <!-- ============ 0. 总原则：增量升级，不推翻 ============ -->
+  <div class="callout" style="border-color:var(--ok);background:#0f1a15;margin-bottom:18px">
+    <p style="color:#8fe6b8;margin:0"><b>总原则（先读）</b>：本设计是<b>在现有系统与在建工作基础上的增量升级</b>，不是重做、不推翻、不造轮子。任何新设计必须满足两条：<b>① 不打乱技术当前进度</b>（先对齐现状，再谈新增）；<b>② 让现有系统越改越好</b>（改造优先于新建，兼容优先于替换）。技术拿到后先做「差异比对」，只补缺口，不动已有可用部分。</p>
+  </div>
+
   <h2>一、本版相对 v1 的调整</h2>
   <div class="card">
     <table>
@@ -786,7 +791,7 @@
   <h2>十、技术难点、避坑与开源替代参考</h2>
   <div class="card">
     <div class="callout" style="border-color:var(--ok);background:#0f1a15">
-      <p style="color:#8fe6b8"><b>协作约定（本稿生效）</b>：技术选型与实现难题由我直接定，不向你提技术问题；你只负责<b>注册、登录、扫码确认</b>这类动作。遇到卡点，优先找 <b>GitHub 开源替代 / 等价最优方案</b>，每个难点给 1–3 个参考。</p>
+      <p style="color:#8fe6b8"><b>协作约定（本稿生效）</b>：技术选型与实现难题由我直接定，不向你提技术问题；你只负责<b>注册、登录、扫码确认</b>这类动作。遇到卡点，优先找 <b>GitHub 开源替代 / 等价最优方案</b>，每个难点给 1–3 个参考。前置约束：所有决策先对齐<b>技术当前进度</b>，只做增量升级，不推翻已有实现。</p>
     </div>
     <table>
       <tr><th style="width:22%">难点</th><th style="width:30%">坑在哪</th><th style="width:26%">避坑做法</th><th style="width:22%">开源 / 等价参考（1–3）</th></tr>
@@ -854,30 +859,47 @@
         <td>参考：<b>CosyVoice</b>（多语种 TTS）、<b>faster-whisper</b>（字幕时间轴对齐，开源）</td>
       </tr>
     </table>
-    <p style="color:var(--muted);font-size:12.5px;margin-top:10px">说明：上表「开源 / 等价参考」是选型备选池，不代表全部要引入；最终按「能否小程序直调、成本、效果」三选一。技术选型由我拍板后落到实现，不占用你的决策。</p>
+    <p style="color:var(--muted);font-size:12.5px;margin-top:10px">说明：上表「开源 / 等价参考」是选型备选池，不代表全部要引入；最终按「能否小程序直调、成本、效果」三选一。技术选型<b>优先沿用技术现状</b>，仅在无现成方案时由助手给建议，不占用你的决策。</p>
   </div>
 
-  <h2>十一、技术决策定论（已拍板，无需再问）</h2>
+  <h2>十一、技术决策与「在现状上升级」原则</h2>
   <div class="card">
-    <p style="color:var(--muted);font-size:12.5px;margin-top:0">按「技术问题不问你」的约定，以下 6 项由我拍板并冻结，技术照此执行；若实现中发现更优解，由我更新本表并同步。</p>
+    <div class="callout" style="border-color:var(--ok);background:#0f1a15">
+      <p style="color:#8fe6b8;margin:0"><b>定位修正（重要）</b>：以下决策不是「由助手单方面拍板、技术照做」，而是<b>在技术当前已做工作之上给出的推荐基线</b>。技术已实现的部分一律<b>保留并复用</b>；下表只在「尚无定论 / 存在冲突」时作为默认建议，若与技术现状冲突，以<b>技术现状为准</b>，本表随之更新。</p>
+    </div>
+
+    <h3>11.1 升级原则（优先级高于具体决策）</h3>
     <table>
-      <tr><th>#</th><th>决策项</th><th>定论</th></tr>
-      <tr><td>1</td><td><b>小程序技术栈</b></td><td><b>微信原生</b>（WXML/WXSS/JS）。理由：体积小、性能稳、微信能力直连；不引入 uni-app 多端层，降低首期复杂度。H5 分享页单独静态页，不共用框架。</td></tr>
-      <tr><td>2</td><td><b>形象克隆供应商</b></td><td>先<b>预置形象</b>兜底上线；克隆能力走<b>现有 Beatra 管线</b>（minimax-voice-clone 声音克隆 + wan2.7-i2v 口型驱动）优先，第三方克隆仅作备选，接入前出对比表（效果/价格/小程序直调）。</td></tr>
-      <tr><td>3</td><td><b>分发方式</b></td><td>首期<b>下载成片 + 一键复制文案/话题 + 多平台尺寸导出</b>；平台开放接口自动发布作为后续增强，需企业资质，不在首期。</td></tr>
-      <tr><td>4</td><td><b>阶梯开放范围</b></td><td>首期开放 <b>15s（L0）/ 30s（L1）</b>；L2/L3/L4 保持 gated，按实测成本回填后再逐级开放。与现有 <code>FILM_LADDER</code> 一致。</td></tr>
-      <tr><td>5</td><td><b>会员档位与礼品卡</b></td><td>沿用 <b>19.9 / 99 / 299 / 699</b> 四档月卡；礼品卡面值 <b>50 / 100 / 300</b> 三档，卡密兑换积分，支持有效期与核销记录。</td></tr>
-      <tr><td>6</td><td><b>多语种矩阵</b></td><td>首期<b>内置中/英</b>双语（现有 i18n 已支持 zh-CN/en-US），日/粤等作为后续扩展，不阻塞首期。</td></tr>
+      <tr><th style="width:22%">原则</th><th>含义与做法</th></tr>
+      <tr><td><b>P1 先对齐，再动手</b></td><td>技术先输出一份「现状对照」（已实现什么、接口/表/页面现状、当前在做什么），与设计稿逐项比对，只列<b>缺口清单</b>；不重做任何已能跑通的部分。</td></tr>
+      <tr><td><b>P2 兼容优先于替换</b></td><td>新接口走<b>新增路由</b>，不改既有路由签名；新表只增不改；旧字段保留并标 deprecated，不删。小程序端调用的都是既有 `/api/gen`、`/api/catalog`、积分 RPC、支付回调。</td></tr>
+      <tr><td><b>P3 小步增量，可回滚</b></td><td>每个改动独立提交、可单独回滚；先灰度/开关，再全量。禁止「大重构式」一次替换。</td></tr>
+      <tr><td><b>P4 不造轮子</b></td><td>能复用现有 `server.js` / 管线 / SDK / 支付链的，一律复用；确需新能力，优先 GitHub 开源或等价方案（每难点 1–3 参考），不重复造。</td></tr>
+      <tr><td><b>P5 长期可演进</b></td><td>接口留版本位（`/api/v1/...` 或 query 版本），数据留扩展位（JSON 字段/预留列），新增能力以「插件式 kind」挂到现有 `CATALOG`，后续加能力不改老代码。</td></tr>
     </table>
+
+    <h3>11.2 推荐基线（现状冲突时以现状为准）</h3>
+    <table>
+      <tr><th>#</th><th>决策项</th><th>推荐基线</th><th>若技术现状不同</th></tr>
+      <tr><td>1</td><td><b>小程序技术栈</b></td><td>微信原生（WXML/WXSS/JS），体积小、微信能力直连</td><td>技术已用 uni-app/Taro → <b>沿用</b>，不强行改原生</td></tr>
+      <tr><td>2</td><td><b>形象克隆</b></td><td>先预置形象兜底；克隆走现有 Beatra 管线（minimax-voice-clone + wan2.7-i2v）</td><td>技术已接其它供应商 → <b>沿用</b>，补授权书留档即可</td></tr>
+      <tr><td>3</td><td><b>分发方式</b></td><td>首期下载成片 + 复制文案/话题 + 多尺寸导出</td><td>已拿到平台开放接口 → 按现状加自动发布</td></tr>
+      <tr><td>4</td><td><b>阶梯开放范围</b></td><td>首期 L0(15s)/L1(30s)，其余 gated</td><td>技术已放开某档 → 以现状为准</td></tr>
+      <tr><td>5</td><td><b>会员/礼品卡</b></td><td>沿用 19.9/99/299/699 月卡；礼品卡 50/100/300</td><td>技术已定档位 → <b>沿用</b>，仅补礼品卡兑换</td></tr>
+      <tr><td>6</td><td><b>多语种</b></td><td>首期 zh-CN/en-US（现有 i18n）</td><td>已做多语种 → 沿用并扩展</td></tr>
+    </table>
+
+    <p style="color:var(--muted);font-size:12.5px;margin-top:10px">原则：本表是<b>默认建议</b>而非硬约束。技术只需回答一件事——「哪几项和现状不一样」，助手据此更新本表与 <code>docs/DECISIONS.md</code>，不要求技术返工。</p>
   </div>
 
   <!-- ============ 9. 验收 ============ -->
-  <h2>十二、交付与验收</h2>
+  <h2>十二、交付与验收（增量验收）</h2>
   <div class="card">
     <h3 style="margin-top:0">开工契约（技术拿到即可动手）</h3>
     <table>
       <tr><th style="width:18%">项</th><th>内容</th></tr>
-      <tr><td><b>先读顺序</b></td><td>① 本设计稿（1–12 节）→ ② <code>contracts/API.md</code> 接口契约 → ③ <code>contracts/DATA_MODEL.md</code> 数据模型 → ④ <code>docs/EXISTING_ASSETS.md</code> 现有资产 → ⑤ <code>docs/DECISIONS.md</code> 决策记录 → ⑥ <code>docs/RISKS.md</code> 风险清单</td></tr>
+      <tr><td><b>先读顺序</b></td><td>① 本设计稿（1–12 节）→ ② <code>docs/STATUS_ALIGNMENT.md</code> 现状对齐（<b>开工第一步，先做差异比对</b>）→ ③ <code>contracts/API.md</code> 接口契约 → ④ <code>contracts/DATA_MODEL.md</code> 数据模型 → ⑤ <code>docs/EXISTING_ASSETS.md</code> 现有资产 → ⑥ <code>docs/ROADMAP.md</code> 长期迭代 → ⑦ <code>docs/DECISIONS.md</code> 决策记录 → ⑧ <code>docs/RISKS.md</code> 风险清单</td></tr>
+      <tr><td><b>不推翻现状</b></td><td>先与技术当前进度对齐；已实现的一律保留复用；新增走新路由/新表/新 kind，旧字段标 deprecated 不删；冲突以现状为准，不要求返工。</td></tr>
       <tr><td><b>复用优先</b></td><td>后端 <code>server.js</code>、<code>/api/gen</code> 管线、<code>/api/catalog</code>、<code>/api/ladder</code>、<code>/api/pay/notify</code>、积分 RPC（<code>wallet_state</code>/<code>spend_credits</code>/<code>refund_credits</code>/<code>place_order</code>/<code>redeem_card</code>）<b>全部复用，不重写</b>。</td></tr>
       <tr><td><b>新增范围</b></td><td>小程序工程（微信原生）+ <code>/api/wx/login</code> + 文案 LLM 接口 + 形象克隆接入 + 新表（avatars/templates/giftcards/analytics）+ 内容审核 + 会员权益控制。</td></tr>
       <tr><td><b>不做</b></td><td>不做分销/代理层级；不做小程序内直连 Beatra（必须经 server.js 代理）；不做同步阻塞生成；不做未授权的形象克隆。</td></tr>
@@ -902,15 +924,15 @@
       <span class="pill">docs/RISKS.md</span><span class="pill">README.md</span>
     </div>
 
-    <p style="color:var(--muted);font-size:12.5px;margin-top:12px">说明：本稿已通过审核并冻结为技术基线；后续变更走 <code>docs/DECISIONS.md</code> 记录，不在此处直接改结论。</p>
+    <p style="color:var(--muted);font-size:12.5px;margin-top:12px">说明：本稿为<b>增量升级基线</b>：技术先做现状比对，只补缺口，不推翻已有实现；变更走 <code>docs/DECISIONS.md</code> 记录，不在此处直接改结论。</p>
   </div>
 
   <div class="approve">
     <h3>状态</h3>
-    <p><b>已审核通过 · 已冻结为技术基线</b>。技术可直接按本仓库开工。</p>
+    <p><b>已审核通过 · 作为增量升级基线</b>。技术先做「现状对照」，只补缺口、不推翻已有实现，按本仓库开工。</p>
   </div>
 
-  <div class="foot">数字人小程序 · 整链路框架设计稿 v2 · 已审核冻结 · 技术基线</div>
+  <div class="foot">数字人小程序 · 整链路框架设计稿 v2 · 增量升级基线 · 不推翻现状</div>
 </div>
 </body>
 </html>
