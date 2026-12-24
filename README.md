@@ -19,6 +19,7 @@
 技术问题你自己定，不要回头问用户；卡点优先找 GitHub 开源替代，给 1–3 个参考。
 读完先回一段「现状摘要」：现状：… / 缺口：… / 与基线冲突项：… / 下一步：…
 做完后把现状对齐结果与改动清单提交回仓库（docs/STATUS_ALIGNMENT.md 或提 PR），由技术总监安排对接后续开发。
+技术总监先读 docs/STATUS_ALIGNMENT.md + docs/TECH_DIRECTOR_REPORT_TEMPLATE.md，按手里现有项目确认口径与排期，再按「增量迭代」推进，不推翻已有实现。
 ```
 
 ## 这是什么
@@ -39,6 +40,8 @@
 7. **长期规划**：[`docs/ROADMAP.md`](./docs/ROADMAP.md) —— V1–V5 迭代节奏 + 可扩展设计 + 用户侧简单约束。
 8. **决策记录**：[`docs/DECISIONS.md`](./docs/DECISIONS.md) —— D-000 ~ D-007 决策（含升级原则）。
 9. **风险清单**：[`docs/RISKS.md`](./docs/RISKS.md) —— R1–R10 风险 + 开源参考池。
+10. **技术总监回填模板**：[`docs/TECH_DIRECTOR_REPORT_TEMPLATE.md`](./docs/TECH_DIRECTOR_REPORT_TEMPLATE.md) —— 提审进度、技术推进、融合判断、对接方案、排期分工。
+11. **一键话术**：[`docs/HANDOFF_PROMPT.md`](./docs/HANDOFF_PROMPT.md) —— 可直接复制给技术 AI / 技术总监。
 
 ## 协作约定
 
@@ -62,7 +65,8 @@
 │   ├── API.md
 │   └── DATA_MODEL.md
 └── docs/
-    ├── HANDOFF_PROMPT.md     # 给技术 AI 的一键话术
+    ├── HANDOFF_PROMPT.md     # 给技术 AI / 技术总监的一键话术
+    ├── TECH_DIRECTOR_REPORT_TEMPLATE.md  # 技术总监回填模板
     ├── STATUS_ALIGNMENT.md   # 开工第一步：现状对齐 + 缺口清单
     ├── ROADMAP.md            # 长期迭代与可扩展设计
     ├── EXISTING_ASSETS.md
