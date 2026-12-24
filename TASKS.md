@@ -1,7 +1,7 @@
 # 任务编号总表（2026-12-24 起）
 
 > 规则：每个独立交付物一个编号，格式 `任务NNN`；编号只增不改，作废标「作废」不删除。
-> 本台账已同步至 GitHub 仓库（PR #2：`docs/tasks-002-004-knowledge-base` 分支），本地与仓库以仓库为准。
+> 本台账已同步至 GitHub 仓库（PR #2：https://github.com/AIhubapi/digital-human-miniapp-design/pull/2 ，分支 `docs/tasks-002-004-knowledge-base`），本地与仓库以仓库为准。
 
 | 编号 | 任务 | 状态 | 交付物 / 链接 | 备注 |
 |---|---|---|---|---|
