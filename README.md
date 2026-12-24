@@ -6,6 +6,20 @@
 > 面向 **自媒体创作者 + OPC 一人创业者** 的 AI 数字人内容工厂小程序。
 > 轻资产模式：**会员订阅 + 积分 + 礼品卡兑换**（无分销代理）。
 
+## 一键话术（直接复制给技术 AI）
+
+> 完整版见 [`docs/HANDOFF_PROMPT.md`](./docs/HANDOFF_PROMPT.md)。下面这段整段复制即可，不需要改：
+
+```
+你接手「数字人小程序」技术开发。先别写代码，先读文档对齐现状。
+仓库：https://github.com/AIhubapi/digital-human-miniapp-design
+按顺序读：README.md → 数字人小程序-整链路框架设计稿-v2.html → docs/STATUS_ALIGNMENT.md（开工第一步）→ contracts/ → docs/。
+原则：这是「在技术当前进度之上的增量升级」，不推翻、不重做、不造轮子；先对齐现状再动手，只补缺口；与现有实现冲突以你现状为准，不要求返工；新增走新路由/新表/新 kind，旧字段标 deprecated 不删。
+你先做三件事（别写代码）：① 填 docs/STATUS_ALIGNMENT.md 的现状与缺口清单；② 回答文档第 4 节三个问题；③ 给出「只补缺口」的最小改动清单（P0/P1/P2）。
+技术问题你自己定，不要回头问用户；卡点优先找 GitHub 开源替代，给 1–3 个参考。
+读完先回一段「现状摘要」：现状：… / 缺口：… / 与基线冲突项：… / 下一步：…
+```
+
 ## 这是什么
 
 - **定位**：写文案 → 数字人口播 → 多平台发布，一个小程序做完。
@@ -47,6 +61,7 @@
 │   ├── API.md
 │   └── DATA_MODEL.md
 └── docs/
+    ├── HANDOFF_PROMPT.md     # 给技术 AI 的一键话术
     ├── STATUS_ALIGNMENT.md   # 开工第一步：现状对齐 + 缺口清单
     ├── ROADMAP.md            # 长期迭代与可扩展设计
     ├── EXISTING_ASSETS.md
